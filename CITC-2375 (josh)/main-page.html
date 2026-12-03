@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Advent of Code · Day 2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="aoc-card" aria-labelledby="page-title">
+      <header class="card-header">
+        <div>
+          <p class="eyebrow">Advent of Code · 2026</p>
+        </div>
+        <div class="year-badge" aria-label="Day 2">02</div>
+      </header>
+
+      <div class="content-grid">
+        <section class="panel input-panel">
+          <div class="panel-heading">
+            <label for="puzzle-input">Puzzle input</label>
+            <span class="character-count" id="character-count">0 chars</span>
+          </div>
+          <textarea id="puzzle-input" placeholder="Enter your waypoints, for example: obbvb" spellcheck="false"></textarea>
+          <button class="solve-button" id="submit" type="button">
+            <span>Calculate distance</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <section class="panel output-panel" aria-live="polite">
+          <div class="panel-heading">
+            <span>Answer</span>
+            <span class="status-dot" id="status" hidden>Solved</span>
+          </div>
+          <div class="answer-box" id="answer">—</div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { solve } from "./solution.js";
+
+    const input = document.querySelector("#puzzle-input");
+    const count = document.querySelector("#character-count");
+    const answer = document.querySelector("#answer");
+    const status = document.querySelector("#status");
+
+    input.addEventListener("input", () => {
+      count.textContent = `${input.value.length} chars`;
+    });
+
+    document.querySelector("#submit").addEventListener("click", () => {
+      try {
+        answer.classList.remove("has-error");
+        answer.textContent = String(solve(input.value));
+        status.hidden = false;
+      } catch (error) {
+        answer.classList.add("has-error");
+        answer.textContent = error.message;
+        status.hidden = true;
+      }
+    });
+  </script>
+</body>
+</html>
